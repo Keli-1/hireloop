@@ -1,0 +1,15 @@
+{
+  "name": "hireloop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Job portal: job search, applications with CV upload, candidate profiles, employer hiring pipeline (drag and drop)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "license": "MIT"
+}
