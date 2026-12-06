@@ -1,5 +1,7 @@
 # HireLoop — Job portal
 
+![Screenshot](docs/screenshot.webp)
+
 Employers post jobs and move candidates through a drag-and-drop hiring pipeline; candidates apply with a PDF CV.
 
 **Live demo:** https://keli-hireloop.onrender.com *(free hosting: the first visit after a quiet spell can take up to a minute to wake up, and demo data resets then)*

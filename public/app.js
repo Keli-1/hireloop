@@ -9,12 +9,37 @@ const askLogin = () => { toast('Log in as a job seeker first', 'err'); location.
 
 async function home(_, __, el) {
   const [meta, jobs] = await Promise.all([api('/meta'), api('/jobs')]);
-  el.innerHTML = String(html`<section class="hero"><div><h1>Your next role is <span>one loop</span> away.</h1><p style="opacity:.8">Jobs in tech, security and design from companies hiring across Ghana and remote.</p>
-    <form class="jobsearch" id="js"><input name="q" placeholder="Job title, skill or company" aria-label="Keyword"><input name="location" placeholder="City or Remote" aria-label="Location"><button class="btn primary">Search</button></form>
-    <div class="stats"><span><b>${meta.stats.jobs}</b>open jobs</span><span><b>${meta.stats.companies}</b>companies</span><span><b>${meta.stats.seekers}</b>candidates</span></div></div>
-    <img src="/img/hero.jpg?w=1000" alt="Team working at computers"></section>
-  <div class="row mt">${meta.categories.map((c) => html`<a class="chip" href="#/jobs?category=${encodeURIComponent(c.name)}">${c.name} <span class="muted">${c.n}</span></a>`)}</div>
-  <div class="section-title"><h2>Latest jobs</h2><a href="#/jobs">All jobs →</a></div><div class="stack">${jobs.slice(0, 6).map(jobRow)}</div>`);
+  const st = meta.stats;
+  el.innerHTML = String(html`<section class="rhero bleed"><div class="wrap rhero__in">
+    <div class="ghostword" aria-hidden="true">HIRELOOP</div>
+    <div class="fcard fcard--left"><img src="/img/office-warm.jpg?w=500" alt="Team meeting"><b>${st.jobs}+ Open Roles</b><span>Connecting the right talent with the right opportunities</span></div>
+    <div class="phone"><div class="phone__screen"><small>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</small><b class="phone__time">9:41</b>
+      <div class="phone__icon">👥</div><p>Find Jobs<br>Find Talent<br>Build Futures</p>
+      <div class="phone__menu"><span>🔍<br>Find jobs</span><span>＋<br>Post jobs</span><span>♡<br>Saved</span></div>
+      <div class="phone__act"><small>Recent activity</small>${jobs.slice(0, 2).map((j) => html`<a href="#/job/${j.id}"><b>${j.title}</b><span>${j.company}</span></a>`)}</div></div></div>
+    <div class="fcard fcard--who"><img src="/img/seeker.jpg?w=200" alt=""><div><b>@hireloop</b><span>Recruitment portal</span></div></div>
+    <div class="pillcard pillcard--emp"><span class="faces"><i></i><i></i><i></i></span><div><b>${st.companies}+</b><span>Active employers</span></div></div>
+    <div class="pillcard pillcard--ver"><span class="shieldic">✓</span><div><b>Verified profiles</b><span>${st.seekers} candidates</span></div></div>
+    <img class="people" src="/img/office-plants.jpg?w=700" alt="Professionals at work">
+    <form class="jobsearch" id="js"><input name="q" placeholder="Job title, skill or company" aria-label="Keyword"><input name="location" placeholder="City or Remote" aria-label="Location"><button class="btn primary">Get Started Now →</button></form>
+  </div></section>
+  <div class="featstrip">${[['👤', 'Top Talent', 'Access to the best'], ['✔', 'Verified Candidates', 'Profiles checked'], ['🏢', 'Industry Experts', 'Skilled professionals'], ['⏱', 'Fast Hiring', 'Save your time'], ['⚙', 'Custom Pipelines', 'Drag-and-drop stages'], ['₵', 'Cost Effective', 'Free to post'], ['💬', 'End-to-End Support', "We're with you"]].map(([i, b, t]) => html`<div><i>${i}</i><p><b>${b}</b><small>${t}</small></p></div>`)}</div>
+  <section class="process">
+    <div class="pcell pcell--wave"><h2>How our process works: a step-by-step guide</h2></div>
+    <div class="pcell pcell--photo"><img src="/img/hero.jpg?w=700" alt="Recruiter at a laptop"><div class="step"><span>01</span><b>POST A JOB</b><p>Tell us what you need and we'll put your role in front of the right candidates.</p><a href="#/register">↗</a></div></div>
+    <div class="pcell pcell--vert"><b>FIND THE RIGHT TALENT FOR YOUR BUSINESS</b></div>
+    <div class="pcell pcell--wide"><div><span>02 · 03</span><b>REVIEW &amp; GET MATCHES</b></div>
+      <div class="minphone"><b>9:41</b><div><small>New applicants</small>${st.seekers} candidates ready to review</div></div>
+      <p>Move applicants through a simple board — applied, reviewing, interview, offered, hired — and hire faster.</p></div>
+  </section>
+  <section class="about"><div><span class="eyebrow">About us</span><h2>We connect talent with opportunities</h2>
+    <p class="muted">HireLoop bridges the gap between skilled professionals and leading companies across Ghana and remote, so both sides build successful futures.</p>
+    <div class="astats"><div><i>👥</i><b>${st.seekers}+</b><small>Candidates</small></div><div><i>🛡</i><b>${st.companies}</b><small>Companies</small></div><div><i>⏱</i><b>${st.jobs}</b><small>Open jobs</small></div></div></div>
+    <div class="hexpic"><img src="/img/office-lounge.jpg?w=700" alt="Team reviewing candidates"></div></section>
+  <section><div class="row between"><div><span class="eyebrow">Browse by category</span><h2 class="caps">Tailored roles for every career</h2></div><a class="more" href="#/jobs">Explore all jobs →</a></div>
+    <div class="svc">${meta.categories.slice(0, 5).map((c) => html`<a href="#/jobs?category=${encodeURIComponent(c.name)}"><i>✦</i><b>${c.name}</b><small>${c.n} open ${c.n === 1 ? 'role' : 'roles'}</small><span>→</span></a>`)}</div></section>
+  <div class="section-title"><h2 class="caps">Latest jobs</h2><a class="more" href="#/jobs">All jobs →</a></div><div class="stack">${jobs.slice(0, 5).map(jobRow)}</div>
+  <section class="ctaband"><div><h2>Ready to find the right talent?</h2><p>Let's build the future of your team together.</p></div><a class="btn" href="#/register">Get Started Now →</a></section>`);
   el.querySelector('#js').onsubmit = (e) => { e.preventDefault(); location.hash = '#/jobs?' + new URLSearchParams(Object.entries(formData(e.target)).filter(([, v]) => v)); };
 }
 
